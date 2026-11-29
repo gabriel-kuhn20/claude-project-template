@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "_schema": "features[]: id (F01, F02...), title, status (pending|in_progress|done|blocked), depends_on (ids[]), parallel_group (string|null; mesmo grupo = pode rodar junto), files_scope (globs[] que a feature pode tocar; obrigatório e disjunto dentro de um parallel_group). Atualize só via scripts/harness.py.",
+  "features": []
+}

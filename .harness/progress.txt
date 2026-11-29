@@ -1,0 +1,2 @@
+# Log append-only do harness. Uma linha por evento (use: python3 scripts/harness.py log "...").
+# Formatos: "<ID> start" | "<ID> fix n/2: <falhas>" | "<ID> BLOCKED: <falhas>" | "<ID> done: <resumo>"
