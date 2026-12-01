@@ -1,5 +1,7 @@
 {
   "model": "sonnet",
+  "effortLevel": "high",
+  "advisorModel": "opus",
   "permissions": {
     "allow": [
       "Bash(./init.sh:*)",

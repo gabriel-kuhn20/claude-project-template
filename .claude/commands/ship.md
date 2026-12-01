@@ -13,7 +13,7 @@ Contador de correções por feature = nº de linhas `<ID> fix` em `.harness/prog
 - Para cada ID: `harness.py set <ID> in_progress` e `harness.py log "<ID> start"`.
 
 ## 2. Implementar
-- Se `docs/PRD.md` + `docs/TRD.md` passarem de 300 linhas, antes acione `router` pedindo o contexto mínimo da feature e repasse o resultado ao dev.
+- Enxame Haiku (exceto F01, que parte do zero): antes do dev, acione até 3 `scout` na MESMA mensagem, cada um com 1 pergunta objetiva sobre a feature (ex.: "mapeie os módulos de <files_scope>", "ache os call sites de <símbolo>", "quais testes existentes cobrem <área>"). Junte as respostas num bloco CONTEXTO de ≤30 linhas e repasse ao dev.
 - `single`: acione `dev` com "Implemente a feature <ID>."
 - `parallel` (máx. 2, mesmo `parallel_group`, escopos disjuntos): acione os dois `dev` na MESMA mensagem, cada um com `isolation: "worktree"`. Anote caminho e branch de cada worktree.
 
@@ -25,9 +25,11 @@ Com o gate verde, acione `qa` e `auditor` na MESMA mensagem, ambos com: ID, dire
 
 ## 5. Loop de correção com trava de custo
 - Se o contador do ID já é ≥ MAX_FIX: `harness.py set <ID> blocked`, `harness.py log "<ID> BLOCKED: <falhas em 1 linha>"`, pare essa feature e escale ao usuário com a lista de falhas. A outra feature do grupo segue.
-- Senão: `harness.py log "<ID> fix <n+1>/2: <falhas em 1 linha>"` e acione `dev` com APENAS "Corrija a feature <ID>. Falhas:" + a lista objetiva (sem histórico, sem logs). Volte à etapa 3.
+- Se as falhas repetem as da rodada anterior (mesmo erro 2x), consulte o advisor antes: peça causa raiz e correção em ≤8 linhas e anexe como "DIAGNÓSTICO" à lista.
+- Senão: `harness.py log "<ID> fix <n+1>/2: <falhas em 1 linha>"` e acione `dev` com APENAS "Corrija a feature <ID>. Falhas:" + a lista objetiva (+ DIAGNÓSTICO, se houver; sem histórico, sem logs). Volte à etapa 3.
 
 ## 6. Fechamento (por feature aprovada)
+- Antes de fechar, consulte o advisor uma vez ("algo impede declarar <ID> pronto?"). Se ele apontar bug real, trate como falha da etapa 5.
 - `single`: `harness.py set <ID> done`; `harness.py log "<ID> done: <resumo de 1 linha>"`; `git add -A && git commit -m "feat(<ID>): <título>"`.
 - `parallel`, para cada worktree: `git -C <dir> add -A -- . ':(exclude).harness' && git -C <dir> commit -m "feat(<ID>): <título>"`; na raiz: `git merge --no-ff <branch> -m "merge <ID>"`.
   Conflito: `git merge --abort`, `harness.py set <ID> pending`, `harness.py log "<ID> conflito de merge: rode /ship de novo"`.

@@ -3,7 +3,7 @@
 
 Regras:
 - ninguém edita .env* (exceto .env.example) nem .git/
-- dev/qa/auditor/router não editam .harness/features.json (só o /ship, via scripts/harness.py)
+- dev/qa/auditor/router/scout não editam .harness/features.json (só o /ship, via scripts/harness.py)
 - architect só escreve em docs/, .harness/, .claude/, init.sh, CLAUDE.md, README.md, .env.example, .gitignore
 As regras por agente dependem de `agent_type` no payload; sem ele, só valem as duas primeiras.
 """
@@ -35,7 +35,7 @@ if rel != ".env.example" and re.search(r"(^|/)\.env(\.|$)", rel):
     block("Bloqueado: arquivos .env* não podem ser editados por agentes.")
 if rel.startswith(".git/") or "/.git/" in rel:
     block("Bloqueado: não edite .git/.")
-if agent in ("dev", "qa", "auditor", "router") and rel == ".harness/features.json":
+if agent in ("dev", "qa", "auditor", "router", "scout") and rel == ".harness/features.json":
     block("Bloqueado: features.json é atualizado só pelo /ship (python3 scripts/harness.py set).")
 if agent == "architect":
     allowed = ("docs/", ".harness/", ".claude/")

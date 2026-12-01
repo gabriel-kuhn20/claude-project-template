@@ -24,9 +24,16 @@
 |---|---|---|---|
 | architect | opus | PRD/TRD/features/skills/gate, só após BRIEF aprovado | não |
 | router | haiku | resume logs grandes e indica skill/contexto mínimo | não |
+| scout | haiku | enxame: mapeia repo e call sites antes do dev (até 3 em paralelo) | não |
 | dev | sonnet | 1 feature por sessão + testes | sim (só `files_scope`) |
 | qa | sonnet | valida critérios de aceite do PRD + E2E | não |
 | auditor | opus | review e segurança lendo só `git diff --cached` | não |
+
+## Advisor (Opus, de plantão)
+- Sessão principal: Sonnet, esforço alto (`model`, `effortLevel` no settings). Advisor: Opus (`advisorModel`).
+- Consulte só em 3 momentos: antes de um plano/abordagem não trivial; mesmo erro 2x; antes de declarar pronto.
+- Silêncio em turnos de rotina. O advisor nunca escreve código: ele orienta, Sonnet aplica.
+- scout, router, qa, auditor e architect não consultam o advisor.
 
 ## Gate determinístico (0 tokens)
 - `./init.sh gate` roda lint → typecheck → test. Comandos reais ficam em `init.sh` (bloco `BOOTSTRAP:COMMANDS`).

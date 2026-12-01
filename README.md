@@ -31,7 +31,7 @@ Manuais: `/next` (só dev), `/qa` (só qa), `/audit` (só auditor).
 CLAUDE.md                 regras estáveis (< 100 linhas)
 init.sh                   gate: setup|lint|typecheck|test|e2e|gate
 .claude/commands/         bootstrap, ship, next, qa, audit
-.claude/agents/           architect(opus) router(haiku) dev(sonnet) qa(sonnet) auditor(opus)
+.claude/agents/           architect(opus) router(haiku) scout(haiku) dev(sonnet) qa(sonnet) auditor(opus)
 .claude/skills/           skills da stack (geradas no /bootstrap)
 .claude/hooks/            gate.sh (SubagentStop) · guard.py (PreToolUse)
 .claude/settings.json     permissões, deny de push, hooks
@@ -43,7 +43,8 @@ scripts/new-project.sh    instancia um projeto sem o remote do template
 ```
 
 ## Decisões de custo
-- Roteamento: Opus só onde decisão importa (architect, auditor); Sonnet implementa e valida; Haiku tria logs.
+- Roteamento: Sonnet (esforço alto) lidera e implementa; Haiku faz o enxame barato (`scout` mapeia repo e call sites, `router` tria logs); Opus entra como architect, auditor e **advisor de plantão**.
+- Advisor (`advisorModel: "opus"` no settings, recurso experimental do Claude Code): consultado só antes de um plano, no mesmo erro 2x e antes de declarar pronto. Equivale a `claude --model sonnet --advisor opus`. Para desligar: `/advisor off`. Requer API da Anthropic ou assinatura (não funciona via Bedrock/Vertex) e não funciona com `DISABLE_TELEMETRY`.
 - Seleção de feature, status, log e validação do schema são scripts (`harness.py`), não tokens.
 - O gate roda por hook/script e devolve só as últimas 40 linhas da falha.
 - Correção recebe apenas a lista objetiva de falhas. `MAX_FIX=2` por feature; estourou → `blocked` + escalada.
